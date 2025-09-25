@@ -1,0 +1,90 @@
+import React, { useState, useEffect } from "react";
+import { BrowserRouter as Router, Routes, Route, Link, useNavigate, useParams } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
+
+
+/*
+Naim Meod — Ancestrial Creations
+Single-file React app (multi-page via react-router) designed for TailwindCSS + Framer Motion.
+
+
+Features included:
+- Multi-page layout: Home, Shop, Product, Art, About, Contact, Cart, Checkout
+- Client-side cart & sample product data
+- Animated "gypsy / bohemian" background using layered SVGs + subtle motion
+- Responsive, accessible components and polished UI aimed at feminine / "pretty gypsy" aesthetic
+- Checkout stub (replace with Stripe Checkout or PaymentIntent server integration)
+- Instructions at top of file for setup, deployment, and how to replace assets and enable payments.
+
+
+How to use:
+1. Ensure your project has Tailwind configured and install dependencies:
+- npm i react-router-dom framer-motion
+2. Drop this file in /src/components/NaimMeodApp.jsx and import it into your main app (e.g. index.jsx)
+3. Replace sample images in /public/media (see product objects below) and hero patterns.
+4. For real payments, create server routes (or serverless functions) to create Stripe Checkout sessions.
+
+
+NOTE: This is a comprehensive starting point. For production you'll want to:
+- Move product data to a CMS or store (Shopify, Sanity, Strapi)
+- Implement server-side checkout for security
+- Optimize images and serve responsive sizes (srcset or <picture>)
+*/
+
+
+const BRAND = {
+name: "Naim Meod — Ancestrial Creations",
+accent: "rose-400",
+};
+
+
+// Sample product dataset — replace with your real inventory or API.
+const SAMPLE_PRODUCTS = [
+{
+id: "nm-ring-01",
+title: "Moon of Miriam — Silver Cable Ring",
+price: 295,
+img: "/media/ring-01.jpg",
+type: "jewelry",
+category: "rings",
+description:
+"Hand-hammered sterling silver ring with subtle crescent motif — heirloom quality and everyday wearable.",
+},
+{
+id: "nm-neck-01",
+title: "Gypsy Aurora Pendant — Gold-filled",
+price: 495,
+img: "/media/neck-01.jpg",
+type: "jewelry",
+category: "necklaces",
+description: "14k gold-filled pendant, ethically sourced gemstone, finished by hand.",
+},
+{
+id: "nm-art-01",
+title: "Ancestor Tapestry — Mixed Media",
+price: 1200,
+img: "/media/art-01.jpg",
+type: "art",
+category: "wall-art",
+description: "Limited edition mixed media tapestry inspired by family patterns and pilgrimage.",
+},
+{
+id: "nm-ear-01",
+title: "Dancing Beetles Earrings — Silver",
+price: 210,
+img: "/media/ear-01.jpg",
+type: "jewelry",
+category: "earrings",
+description: "Lightweight hand-forged drop earrings.",
+},
+];
+
+
+// Utility: currency formatting
+function fmt(n) {
+return "$" + Number(n).toFixed(2);
+}
+
+
+// --- Animated gypsy background component ---
+function GypsyBackground() {
